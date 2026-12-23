@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="my">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>မမကို ပြောချင်တာလေး</title>
+  <style>
+    :root {
+      --bg1: #fff0f5;
+      --bg2: #ffe4ec;
+      --card: #ffffff;
+      --ink: #2a1820;
+      --muted: #7a5666;
+      --accent: #e11d48;
+      --accent-soft: #ffe4e6;
+      --border: #f5d0d8;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 16px;
+      font-family: system-ui, -apple-system, "Noto Sans Myanmar", "Pyidaungsu", sans-serif;
+      background: radial-gradient(circle at top, var(--bg1), var(--bg2));
+      color: var(--ink);
+      overflow-x: hidden;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 340px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px 16px;
+      text-align: center;
+      box-shadow: 0 12px 30px rgba(225, 29, 72, 0.1);
+      position: relative;
+      z-index: 2;
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 11px;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+      font-weight: 600;
+    }
+
+    .emoji {
+      font-size: 34px;
+      line-height: 1.1;
+      margin-bottom: 8px;
+      transition: transform 0.2s ease;
+    }
+
+    .emoji.pop { transform: scale(1.15); }
+
+    h1 {
+      margin: 0 0 6px;
+      font-size: 16px;
+      line-height: 1.4;
+    }
+
+    p {
+      margin: 0 0 16px;
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.5;
+      min-height: 36px;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+    }
+
+    button {
+      border: 0;
+      border-radius: 11px;
+      padding: 9px 13px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      transition: transform 0.15s ease;
+    }
+
+    button:active { transform: scale(0.96); }
+
+    .btn-yes {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .btn-no {
+      background: #f3f4f6;
+      color: #374151;
+    }
+
+    .note {
+      margin-top: 12px;
+      font-size: 11px;
+      color: #9ca3af;
+    }
+
+    .float-heart {
+      position: fixed;
+      bottom: -24px;
+      pointer-events: none;
+      animation: rise 2.2s ease-out forwards;
+      z-index: 1;
+    }
+
+    @keyframes rise {
+      0% { transform: translateY(0) scale(0.8); opacity: 1; }
+      100% { transform: translateY(-90vh) scale(1.25); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="badge" id="stepBadge">အဆင့် ၁ / ၄</div>
+    <div class="emoji" id="emoji">🥺</div>
+    <h1 id="question">မမကျွန်တော့ကိုပြန်ချစ်နိုင်မလား</h1>
+    <p id="subtext">အဖြေလေး စောင့်နေပါတယ်...</p>
+    <div class="actions" id="actions"></div>
+    <div class="note" id="note"></div>
+  </main>
+
+  <script>
+    const steps = [
+      {
+        badge: "အဆင့် ၁ / ၄",
+        emoji: "🥺",
+        question: "မမကျွန်တော့ကိုပြန်ချစ်နိုင်မလား",
+        subtext: "အဖြေလေး စောင့်နေပါတယ်...",
+        yesText: "ချစ်တယ်.",
+        noText: "မချစ်နိုင်ပါဘူး",
+        noAction: "next"
+      },
+      {
+        badge: "အဆင့် ၂ / ၄",
+        emoji: "🥹",
+        question: "ပြန်ချစ်ပါနော်",
+        subtext: "မမကို အရမ်းသဘောကျလို့ပါ။",
+        yesText: "အင်း ချစ်တယ်",
+        noText: "မချစ်ဘူး",
+        noAction: "next"
+      },
+      {
+        badge: "အဆင့် ၃ / ၄",
+        emoji: "💌",
+        question: "တစ်ရက်လောက်ပဲ အခွင့်အရေးပေးမလား",
+        subtext: "မမ စိတ်ချမ်းသာအောင် အမြဲထားပေးမယ်။",
+        yesText: "ပေးမယ်",
+        noText: "စဉ်းစားဦးမယ်",
+        noAction: "next"
+      },
+      {
+        badge: "အဆင့် ၄ / ၄",
+        emoji: "😘",
+        question: "ဒါဆို ကျွန်တော့်ရည်းစား ဖြစ်ပြီနော်",
+        subtext: "အာပွား~ ငြင်းလို့မရတော့ဘူး။",
+        yesText: "ဟုတ်ပါပြီ ❤️",
+        noText: "အာပွားပြန်ပေး",
+        noAction: "kiss"
+      }
+    ];
+
+    let index = 0;
+    const stepBadge = document.getElementById("stepBadge");
+    const emojiEl = document.getElementById("emoji");
+    const questionEl = document.getElementById("question");
+    const subtextEl = document.getElementById("subtext");
+    const actionsEl = document.getElementById("actions");
+    const noteEl = document.getElementById("note");
+
+    function spawnHearts(count) {
+      const total = count || 14;
+      const symbols = ["❤️", "💖", "😘", "💋", "✨"];
+      for (let i = 0; i < total; i++) {
+        const el = document.createElement("div");
+        el.className = "float-heart";
+        el.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+        el.style.left = Math.random() * 100 + "vw";
+        el.style.fontSize = (18 + Math.random() * 14) + "px";
+        el.style.animationDuration = (1.8 + Math.random() * 1.2) + "s";
+        document.body.appendChild(el);
+        setTimeout(() => { el.remove(); }, 3000);
+      }
+    }
+
+    function celebrate(message) {
+      stepBadge.textContent = "ပြီးပါပြီ";
+      emojiEl.textContent = "🥰💋";
+      emojiEl.classList.add("pop");
+      questionEl.textContent = message;
+      subtextEl.textContent = "အခုချိန်ကစပြီး မမဘေးမှာပဲ ရှိနေပါမယ်။";
+      actionsEl.textContent = "";
+
+      const retryBtn = document.createElement("button");
+      retryBtn.className = "btn-yes";
+      retryBtn.textContent = "ပြန်ကြည့်မယ်";
+      retryBtn.addEventListener("click", () => { window.location.reload(); });
+      actionsEl.appendChild(retryBtn);
+
+      noteEl.textContent = "";
+      spawnHearts(20);
+    }
+
+    function render() {
+      const s = steps[index];
+      stepBadge.textContent = s.badge;
+      emojiEl.textContent = s.emoji;
+      questionEl.textContent = s.question;
+      subtextEl.textContent = s.subtext;
+      noteEl.textContent = index < 2 ? "တစ်ဖက်ကို နှိပ်ကြည့်ပါ။" : "";
+      actionsEl.textContent = "";
+
+      const yesBtn = document.createElement("button");
+      yesBtn.className = "btn-yes";
+      yesBtn.textContent = s.yesText;
+      yesBtn.addEventListener("click", () => { celebrate("ပျော်လိုက်တာ မမရာ ❤️"); });
+
+      const noBtn = document.createElement("button");
+      noBtn.className = "btn-no";
+      noBtn.textContent = s.noText;
+      noBtn.addEventListener("click", () => {
+        if (s.noAction === "next") {
+          index = Math.min(index + 1, steps.length - 1);
+          render();
+        } else {
+          celebr("အာပွား ပြန်ရပြီနော် 😘");
+        }
+      });
+
+      actionsEl.appendChild(yesBtn);
+      actionsEl.appendChild(noBtn);
+    }
+
+    render();
+  </script>
+</body>
+</html>
